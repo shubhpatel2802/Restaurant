@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Pavitra | Pure Vegetarian Indian Restaurant</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefaf5;
+      color: #2c1e12;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .logo, .nav-links a, .hero-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: #fffaf3;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #2b7a3e;
+      text-decoration: none;
+    }
+    .logo span {
+      color: #e09d32;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #3e2a21;
+      transition: color 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #2b7a3e;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: #2b7a3e;
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #2b7a3e;
+      color: #2b7a3e;
+    }
+    .btn-outline:hover {
+      background: #2b7a3e;
+      color: white;
+    }
+    .btn:hover {
+      background-color: #1f5c2e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(43,122,62,0.2);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(105deg, #f2f9ec 0%, #e6f2e0 100%);
+      padding: 4rem 0 5rem 0;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #1e3a2f;
+    }
+    .hero-title i {
+      color: #e09d32;
+      font-style: italic;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #3b5c42;
+      margin-bottom: 2rem;
+      max-width: 550px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-image {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      aspect-ratio: 6/5;
+    }
+    .veg-badge {
+      display: inline-block;
+      background: #d4edda;
+      color: #155724;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
+    /* Featured section (flavors) */
+    .featured {
+      padding: 5rem 0;
+      background: #ffffff;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+    .section-sub {
+      text-align: center;
+      color: #b45f3b;
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .card {
+      background: #fffdf9;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+      transition: all 0.25s ease;
+      width: 300px;
+      text-align: center;
+      padding-bottom: 1.5rem;
+      border: 1px solid #e2f0dc;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+    }
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .card h3 {
+      margin: 1rem 0 0.4rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .card p {
+      padding: 0 1rem;
+      color: #6b4c34;
+      font-size: 0.9rem;
+    }
+    .price {
+      font-weight: 700;
+      color: #2b7a3e;
+      font-size: 1.2rem;
+      margin-top: 0.7rem;
+    }
+
+    /* Menu Highlights Section - Pure Veg with INR pricing */
+    .menu-preview {
+      background: #fafff5;
+      padding: 5rem 0;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed #cde2c0;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+    .menu-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      flex: 2;
+    }
+    .menu-desc {
+      font-size: 0.8rem;
+      color: #7e6b54;
+      display: block;
+      font-weight: normal;
+      margin-top: 0.2rem;
+    }
+    .veg-icon {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: #2e7d32;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .menu-price {
+      font-weight: 700;
+      color: #2b7a3e;
+      font-size: 1rem;
+      min-width: 70px;
+      text-align: right;
+    }
+    .view-full-menu {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* About & Ambience */
+    .about {
+      padding: 5rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .about-text p {
+      margin-bottom: 1rem;
+      color: #4e3928;
+    }
+    .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #b45f3b;
+      margin-top: 1rem;
+    }
+    .about-img {
+      flex: 1;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+    }
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    /* Reservation / contact form */
+    .reservation {
+      background: #f5fef0;
+      padding: 5rem 0;
+    }
+    .reserve-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .reserve-info {
+      flex: 1;
+    }
+    .reserve-info h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .reserve-info p {
+      margin-bottom: 1rem;
+    }
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1.2rem;
+    }
+    .reserve-form {
+      flex: 1;
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1px solid #e0e7d6;
+      border-radius: 28px;
+      font-family: inherit;
+      background: #fffdfb;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #2b7a3e;
+      box-shadow: 0 0 0 2px rgba(43,122,62,0.2);
+    }
+    button[type="submit"] {
+      width: 100%;
+    }
+    .footer {
+      background: #1e3a2f;
+      color: #efdfcf;
+      padding: 2.5rem 0 1rem 0;
+      text-align: center;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #f2bc8b;
+    }
+    .footer-links a {
+      color: #e7c9b2;
+      margin: 0 0.6rem;
+      text-decoration: none;
+    }
+    .copyright {
+      border-top: 1px solid #4c6e55;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+    }
+    .pure-veg-tag {
+      background: #e6f2e0;
+      border-radius: 30px;
+      padding: 0.2rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 800px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        gap: 1.5rem;
+      }
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 0 1.5rem;
+      }
+      .menu-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .menu-price {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <a href="#" class="logo">Pavitra <span>Veg</span></a>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#menu">Sattvic Menu</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#reservation">Reserve</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero section with reliable Unsplash image -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pure-veg-tag">🌿 100% Pure Vegetarian</div>
+        <h1 class="hero-title">Sacred flavours from <i>India’s heartland</i></h1>
+        <p class="hero-desc">Celebrating Ahimsa & Ayurveda — farm-fresh vegetables, aromatic spices, and dairy from ethical sources. Every dish honors tradition.</p>
+        <div class="hero-buttons">
+          <a href="#reservation" class="btn">Book a Table</a>
+          <a href="#menu" class="btn btn-outline">Explore Veg Feast</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="Images/Paneer Butter Masala.jpg" alt="Authentic Indian vegetarian thali with paneer, naan, rice and curries">
+      </div>
+    </div>
+  </section>
+
+  <!-- featured bestsellers (all veg, with INR pricing) -->
+  <section class="featured">
+    <div class="container">
+      <h2 class="section-title">Plant-based excellence</h2>
+      <div class="section-sub">Signature vegetarian dishes that redefine richness</div>
+      <div class="cards">
+        <div class="card">
+          <img class="card-img" src="Images/Paneer Butter Masala.jpg" alt="Creamy Paneer Butter Masala">
+          <h3>Paneer Butter Masala <span class="veg-badge">Veg</span></h3>
+          <p>Soft cottage cheese simmered in creamy tomato & fenugreek gravy.</p>
+          <div class="price">₹ 395</div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="Images/Hyd Veg Biryani.jpg" alt="Fragrant Hyderabadi Veg Biryani">
+          <h3>Hyd Veg Biryani <span class="veg-badge">Veg</span></h3>
+          <p>Fragrant basmati with spiced veggies, saffron & fried onions.</p>
+          <div class="price">₹ 350</div>
+        </div>
+        <div class="card">
+          <img class="card-img" src="Images/Malpua with Rabri.jpg" alt="Malpua with Rabri dessert">
+          <h3>Malpua with Rabri <span class="veg-badge">Dessert</span></h3>
+          <p>Pan-fried sweet pancakes, reduced milk & cardamom.</p>
+          <div class="price">₹ 220</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Highlights Section - 100% Vegetarian with INR pricing -->
+  <section id="menu" class="menu-preview">
+    <div class="container">
+      <h2 class="section-title">Purely vegetarian · purely delicious</h2>
+      <div class="section-sub">Curries, Tandoori delights, and regional specialties — no meat, no eggs</div>
+      <div class="menu-grid">
+        <div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Tandoori Malai Broccoli <span class="menu-desc">(cashew & cream marinade, grilled)</span></span>
+            <span class="menu-price">₹ 380</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Paneer Tikka Achari <span class="menu-desc">(pickled spice marinated cottage cheese)</span></span>
+            <span class="menu-price">₹ 420</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Dal Tadka <span class="menu-desc">(tempered yellow lentils, cumin & ghee)</span></span>
+            <span class="menu-price">₹ 280</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Navratna Korma <span class="menu-desc">(nine-gem mixed veg in creamy nut sauce)</span></span>
+            <span class="menu-price">₹ 410</span>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Baingan Bharta <span class="menu-desc">(smoked eggplant mash, peas, ginger)</span></span>
+            <span class="menu-price">₹ 330</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Gatta Curry <span class="menu-desc">(Rajasthani chickpea dumplings in yogurt sauce)</span></span>
+            <span class="menu-price">₹ 340</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Cheese Garlic Naan <span class="menu-desc">(tandoor-baked with cheese & herbs)</span></span>
+            <span class="menu-price">₹ 95</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Kesar Pulao <span class="menu-desc">(saffron rice, nuts & raisins)</span></span>
+            <span class="menu-price">₹ 260</span>
+          </div>
+        </div>
+        <div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Paneer Pasanda <span class="menu-desc">(stuffed cottage cheese, royal mughlai gravy)</span></span>
+            <span class="menu-price">₹ 450</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Malai Kofta <span class="menu-desc">(potato-paneer dumplings in rich tomato cream)</span></span>
+            <span class="menu-price">₹ 415</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Moong Dal Halwa <span class="menu-desc">(slow cooked lentil dessert, ghee rich)</span></span>
+            <span class="menu-price">₹ 200</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-name"><span class="veg-icon"></span> Shikanji <span class="menu-desc">(saffron infused milk cooler)</span></span>
+            <span class="menu-price">₹ 150</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About & Heritage with high-quality image -->
+  <section id="about" class="container about">
+    <div class="about-text">
+      <h2>Rooted in purity, crafted with devotion</h2>
+      <p>At Pavitra Veg, we follow a strict vegetarian ethos inspired by ancient Indian kitchens. No meat, fish, or eggs ever enter our premises. We use fresh, seasonal produce from certified organic farms and support local dairy farmers who practice ethical animal care.</p>
+      <p>Our kitchen also offers Jain (no root vegetables) and vegan adaptations upon request. Every spice is roasted and ground in-house to create soulful curries that echo the royal vegetarian heritage of Gujarat, Punjab, and Rajasthan.</p>
+      <div class="signature">— Chef Anjali Mehta, Master of Sattvic Cuisine</div>
+    </div>
+    <div class="about-img">
+      <img src="Images/Hyd Veg Biryani.jpg" alt="Chef preparing fresh vegetarian curry in traditional Indian kitchen">
+    </div>
+  </section>
+
+  <!-- Reservation / Contact Form -->
+  <section id="reservation" class="reservation">
+    <div class="container reserve-flex">
+      <div class="reserve-info">
+        <h2>Reserve a pure veg experience</h2>
+        <p>Join us for a wholesome meal — live sitar on evenings, special thali festivals & seasonal tasting menus.</p>
+        <div class="contact-detail">
+          <div>📍 17, South Avenue, Pune - 411001 (Veg District)</div>
+        </div>
+        <div class="contact-detail">
+          <div>📞 +91 20 4122 6754 | ✉️ hello@pavitraveg.com</div>
+        </div>
+        <div class="contact-detail">
+          <div>🕒 Open daily: 11:30 AM – 3:00 PM | 6:30 PM – 10:30 PM</div>
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <p>🥗 Vegan. 100% egg-free kitchen.</p>
+        </div>
+      </div>
+      <div class="reserve-form">
+        <h3 style="margin-bottom: 1.5rem; font-weight: 600;">Book your table (Pure Veg)</h3>
+        <form id="bookingForm">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Email address" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" placeholder="Phone number" required>
+          </div>
+          <div class="form-group">
+            <select id="guests">
+              <option value="2">2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6+">6+ guests (group booking)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <input type="datetime-local" id="datetime" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="2" placeholder="Pure Vegetarian"></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Reserve Now</button>
+          <p style="font-size:0.75rem; margin-top: 1rem; text-align:center;">Complimentary herbal welcome drink for every guest</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <div class="footer-logo">Pavitra Veg</div>
+        <div style="margin-top: 0.5rem;">pure vegetarian · sacred spices</div>
+      </div>
+      <div class="footer-links">
+        <a href="#">Our Philosophy</a>
+        <a href="#">Farm Partners</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <p>🌱 Follow us: <span style="letter-spacing: 0.3rem;">📘 🐦 📸</span></p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Pavitra – Pure Vegetarian Indian Restaurant. No meat, no eggs, only authentic love.
+    </div>
+  </div>
+</footer>
+
+<!-- Smooth scroll and form handling -->
+<script>
+  (function() {
+    const form = document.getElementById('bookingForm');
+    if(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name')?.value.trim();
+        const email = document.getElementById('email')?.value.trim();
+        const datetime = document.getElementById('datetime')?.value;
+        if(!name || !email || !datetime) {
+          alert('Please fill name, email and reservation date/time.');
+          return;
+        }
+        alert(`🌿 Thank you ${name}! Your table at Pavitra Veg has been requested. We'll send a confirmation to ${email} within 1 hour. Jai Ho!`);
+        form.reset();
+      });
+    }
+    // Smooth scroll for all hash links
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if(targetId === "#" || targetId === "") return;
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // update active class on nav
+          if(this.closest('.nav-links')) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            this.classList.add('active');
+          }
+        }
+      });
+    });
+    // Set min datetime to today for better UX
+    const dtInput = document.getElementById('datetime');
+    if(dtInput) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2,'0');
+      const dd = String(today.getDate()).padStart(2,'0');
+      const minDateTime = `${yyyy}-${mm}-${dd}T12:00`;
+      dtInput.min = minDateTime;
+    }
+  })();
+</script>
+</body>
+</html>
