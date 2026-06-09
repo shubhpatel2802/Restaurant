@@ -277,10 +277,6 @@
       min-width: 70px;
       text-align: right;
     }
-    .view-full-menu {
-      text-align: center;
-      margin-top: 3rem;
-    }
 
     /* About & Ambience */
     .about {
@@ -322,7 +318,7 @@
       object-fit: cover;
     }
 
-    /* Reservation / contact form */
+    /* Reservation / contact form - with WhatsApp */
     .reservation {
       background: #f5fef0;
       padding: 5rem 0;
@@ -359,7 +355,7 @@
     .form-group {
       margin-bottom: 1.2rem;
     }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input, .form-group select {
       width: 100%;
       padding: 0.9rem 1rem;
       border: 1px solid #e0e7d6;
@@ -373,8 +369,35 @@
       border-color: #2b7a3e;
       box-shadow: 0 0 0 2px rgba(43,122,62,0.2);
     }
-    button[type="submit"] {
+    
+    /* WhatsApp Button inside form */
+    .whatsapp-form-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background-color: #25D366;
+      color: white;
+      padding: 0.9rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.25s ease;
+      border: none;
+      cursor: pointer;
       width: 100%;
+      font-family: 'Inter', sans-serif;
+    }
+    .whatsapp-form-btn:hover {
+      background-color: #128C7E;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(37,211,102,0.3);
+    }
+    .whatsapp-form-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
     }
     .footer {
       background: #1e3a2f;
@@ -413,30 +436,47 @@
       display: inline-block;
       margin-bottom: 1rem;
     }
-    @media (max-width: 800px) {
-      .navbar {
-        flex-direction: column;
-        gap: 1rem;
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      z-index: 1000;
+      transition: transform 0.2s ease, background 0.2s;
+      border: none;
+      font-size: 1rem;
+    }
+    .whatsapp-float:hover {
+      background-color: #128C7E;
+      transform: scale(1.02);
+    }
+    .whatsapp-float svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+    @media (max-width: 600px) {
+      .whatsapp-float {
+        padding: 10px 18px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 0.85rem;
       }
-      .nav-links {
-        gap: 1.5rem;
-      }
-      .hero-title {
-        font-size: 2.4rem;
-      }
-      .section-title {
-        font-size: 2rem;
-      }
-      .container {
-        padding: 0 1.5rem;
-      }
-      .menu-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-      }
-      .menu-price {
-        text-align: left;
+      .whatsapp-float svg {
+        width: 20px;
+        height: 20px;
       }
     }
   </style>
@@ -458,7 +498,7 @@
 </header>
 
 <main>
-  <!-- Hero section with reliable Unsplash image -->
+  <!-- Hero section -->
   <section id="home" class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
@@ -471,31 +511,31 @@
         </div>
       </div>
       <div class="hero-image">
-        <img src="Images/Paneer Butter Masala.jpg" alt="Authentic Indian vegetarian thali with paneer, naan, rice and curries">
+        <img src="Images/Paneer.jpg" alt="Authentic Indian vegetarian thali">
       </div>
     </div>
   </section>
 
-  <!-- featured bestsellers (all veg, with INR pricing) -->
+  <!-- Featured bestsellers -->
   <section class="featured">
     <div class="container">
       <h2 class="section-title">Plant-based excellence</h2>
       <div class="section-sub">Signature vegetarian dishes that redefine richness</div>
       <div class="cards">
         <div class="card">
-          <img class="card-img" src="Images/Paneer Butter Masala.jpg" alt="Creamy Paneer Butter Masala">
+          <img class="card-img" src="Images/Paneer.jpg" alt="Paneer Butter Masala">
           <h3>Paneer Butter Masala <span class="veg-badge">Veg</span></h3>
           <p>Soft cottage cheese simmered in creamy tomato & fenugreek gravy.</p>
           <div class="price">₹ 395</div>
         </div>
         <div class="card">
-          <img class="card-img" src="Images/Hyd Veg Biryani.jpg" alt="Fragrant Hyderabadi Veg Biryani">
+          <img class="card-img" src="Images/Biryani.jpg" alt="Veg Biryani">
           <h3>Hyd Veg Biryani <span class="veg-badge">Veg</span></h3>
           <p>Fragrant basmati with spiced veggies, saffron & fried onions.</p>
           <div class="price">₹ 350</div>
         </div>
         <div class="card">
-          <img class="card-img" src="Images/Malpua with Rabri.jpg" alt="Malpua with Rabri dessert">
+          <img class="card-img" src="Images/Malpua.jpg" alt="Malpua">
           <h3>Malpua with Rabri <span class="veg-badge">Dessert</span></h3>
           <p>Pan-fried sweet pancakes, reduced milk & cardamom.</p>
           <div class="price">₹ 220</div>
@@ -504,7 +544,7 @@
     </div>
   </section>
 
-  <!-- Menu Highlights Section - 100% Vegetarian with INR pricing -->
+  <!-- Menu Highlights Section -->
   <section id="menu" class="menu-preview">
     <div class="container">
       <h2 class="section-title">Purely vegetarian · purely delicious</h2>
@@ -565,11 +605,10 @@
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- About & Heritage with high-quality image -->
+  <!-- About & Heritage -->
   <section id="about" class="container about">
     <div class="about-text">
       <h2>Rooted in purity, crafted with devotion</h2>
@@ -578,18 +617,18 @@
       <div class="signature">— Chef Anjali Mehta, Master of Sattvic Cuisine</div>
     </div>
     <div class="about-img">
-      <img src="Images/Hyd Veg Biryani.jpg" alt="Chef preparing fresh vegetarian curry in traditional Indian kitchen">
+      <img src="Images/Paneer.jpg" alt="Chef preparing vegetarian curry">
     </div>
   </section>
 
-  <!-- Reservation / Contact Form -->
+  <!-- Reservation Form - WhatsApp Only (No email, no textarea, formatted datetime) -->
   <section id="reservation" class="reservation">
     <div class="container reserve-flex">
       <div class="reserve-info">
         <h2>Reserve a pure veg experience</h2>
         <p>Join us for a wholesome meal — live sitar on evenings, special thali festivals & seasonal tasting menus.</p>
         <div class="contact-detail">
-          <div>📍 17, South Avenue, Pune - 411001 (Veg District)</div>
+          <div>📍 17, Dindoli, Gujarat - 394210 (Veg District)</div>
         </div>
         <div class="contact-detail">
           <div>📞 +91 20 4122 6754 | ✉️ hello@pavitraveg.com</div>
@@ -598,7 +637,7 @@
           <div>🕒 Open daily: 11:30 AM – 3:00 PM | 6:30 PM – 10:30 PM</div>
         </div>
         <div style="margin-top: 1.5rem;">
-          <p>🥗 Vegan. 100% egg-free kitchen.</p>
+          <p>🥗 Vegan & Jain meals available. 100% egg-free kitchen.</p>
         </div>
       </div>
       <div class="reserve-form">
@@ -608,10 +647,7 @@
             <input type="text" id="name" placeholder="Full name" required>
           </div>
           <div class="form-group">
-            <input type="email" id="email" placeholder="Email address" required>
-          </div>
-          <div class="form-group">
-            <input type="tel" id="phone" placeholder="Phone number" required>
+            <input type="tel" id="phone" placeholder="WhatsApp number" required>
           </div>
           <div class="form-group">
             <select id="guests">
@@ -625,11 +661,14 @@
           <div class="form-group">
             <input type="datetime-local" id="datetime" required>
           </div>
-          <div class="form-group">
-            <textarea rows="2" placeholder="Pure Vegetarian"></textarea>
-          </div>
-          <button type="submit" class="btn" style="width:100%;">Reserve Now</button>
-          <p style="font-size:0.75rem; margin-top: 1rem; text-align:center;">Complimentary herbal welcome drink for every guest</p>
+          <!-- WhatsApp button only -->
+          <button type="button" id="whatsappBookingBtn" class="whatsapp-form-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12.031 2.016c-5.484 0-9.984 4.5-9.984 9.984 0 1.781 0.469 3.469 1.359 4.969l-1.406 4.5 4.641-1.359c1.453 0.797 3.094 1.359 4.781 1.359 5.484 0 9.984-4.5 9.984-9.984 0-5.484-4.5-9.984-9.984-9.984zM12.031 21.984c-1.641 0-3.188-0.422-4.547-1.219l-0.328-0.188-2.766 0.797 0.797-2.766-0.188-0.328c-0.797-1.359-1.219-2.906-1.219-4.547 0-4.547 3.656-8.203 8.203-8.203 4.547 0 8.203 3.656 8.203 8.203 0 4.547-3.656 8.203-8.203 8.203zM17.391 14.203c-0.281-0.141-1.453-0.703-1.688-0.797-0.234-0.094-0.422-0.141-0.609 0.141-0.188 0.281-0.703 0.797-0.859 0.969-0.156 0.141-0.313 0.172-0.594 0.031-0.281-0.141-1.172-0.422-2.25-1.359-0.828-0.703-1.406-1.594-1.563-1.859-0.156-0.266-0.016-0.406 0.125-0.531 0.125-0.125 0.266-0.313 0.391-0.469 0.125-0.156 0.172-0.266 0.266-0.453 0.094-0.188 0.047-0.344-0.031-0.484-0.078-0.141-0.609-1.438-0.844-1.969-0.219-0.516-0.438-0.438-0.609-0.438-0.156 0-0.328-0.016-0.516-0.016-0.172 0-0.469 0.063-0.703 0.313-0.234 0.25-0.906 0.859-0.906 2.109 0 1.266 0.938 2.5 1.063 2.672 0.125 0.172 1.781 2.734 4.328 3.813 2.547 1.078 2.547 0.719 3.016 0.672 0.469-0.047 1.516-0.609 1.734-1.203 0.219-0.594 0.219-1.109 0.156-1.203-0.063-0.094-0.234-0.156-0.5-0.297z"/>
+            </svg>
+            Continue on WhatsApp to Reserve
+          </button>
+          <p style="font-size:0.75rem; margin-top: 1rem; text-align:center;">Tap to chat with us & confirm your booking instantly</p>
         </form>
       </div>
     </div>
@@ -659,24 +698,70 @@
   </div>
 </footer>
 
-<!-- Smooth scroll and form handling -->
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/6352248588?text=Hello%20Pavitra%20Veg%2C%20I%20would%20like%20to%20know%20more%20about%20your%20pure%20vegetarian%20menu%20and%20reservations." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12.031 2.016c-5.484 0-9.984 4.5-9.984 9.984 0 1.781 0.469 3.469 1.359 4.969l-1.406 4.5 4.641-1.359c1.453 0.797 3.094 1.359 4.781 1.359 5.484 0 9.984-4.5 9.984-9.984 0-5.484-4.5-9.984-9.984-9.984zM12.031 21.984c-1.641 0-3.188-0.422-4.547-1.219l-0.328-0.188-2.766 0.797 0.797-2.766-0.188-0.328c-0.797-1.359-1.219-2.906-1.219-4.547 0-4.547 3.656-8.203 8.203-8.203 4.547 0 8.203 3.656 8.203 8.203 0 4.547-3.656 8.203-8.203 8.203zM17.391 14.203c-0.281-0.141-1.453-0.703-1.688-0.797-0.234-0.094-0.422-0.141-0.609 0.141-0.188 0.281-0.703 0.797-0.859 0.969-0.156 0.141-0.313 0.172-0.594 0.031-0.281-0.141-1.172-0.422-2.25-1.359-0.828-0.703-1.406-1.594-1.563-1.859-0.156-0.266-0.016-0.406 0.125-0.531 0.125-0.125 0.266-0.313 0.391-0.469 0.125-0.156 0.172-0.266 0.266-0.453 0.094-0.188 0.047-0.344-0.031-0.484-0.078-0.141-0.609-1.438-0.844-1.969-0.219-0.516-0.438-0.438-0.609-0.438-0.156 0-0.328-0.016-0.516-0.016-0.172 0-0.469 0.063-0.703 0.313-0.234 0.25-0.906 0.859-0.906 2.109 0 1.266 0.938 2.5 1.063 2.672 0.125 0.172 1.781 2.734 4.328 3.813 2.547 1.078 2.547 0.719 3.016 0.672 0.469-0.047 1.516-0.609 1.734-1.203 0.219-0.594 0.219-1.109 0.156-1.203-0.063-0.094-0.234-0.156-0.5-0.297z"/>
+  </svg>
+  WhatsApp Us
+</a>
+
 <script>
   (function() {
-    const form = document.getElementById('bookingForm');
-    if(form) {
-      form.addEventListener('submit', function(e) {
+    // Helper function to format datetime-local value into a human-readable format
+    function formatDateTime(datetimeValue) {
+      if (!datetimeValue) return '';
+      // datetimeValue format: "YYYY-MM-DDTHH:MM"
+      const [datePart, timePart] = datetimeValue.split('T');
+      const [year, month, day] = datePart.split('-');
+      const [hour, minute] = timePart.split(':');
+      
+      const date = new Date(year, month - 1, day, hour, minute);
+      
+      // Format date: 7 July 2026
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const formattedDate = `${parseInt(day)} ${months[date.getMonth()]} ${year}`;
+      
+      // Format time: 07:47 PM
+      let hour12 = parseInt(hour);
+      const ampm = hour12 >= 12 ? 'PM' : 'AM';
+      hour12 = hour12 % 12 || 12;
+      const formattedTime = `${hour12.toString().padStart(2, '0')}:${minute} ${ampm}`;
+      
+      return `${formattedDate}, ${formattedTime}`;
+    }
+    
+    // WhatsApp button inside the form: collect data and redirect to WhatsApp
+    const whatsappBtn = document.getElementById('whatsappBookingBtn');
+    if(whatsappBtn) {
+      whatsappBtn.addEventListener('click', function(e) {
         e.preventDefault();
         const name = document.getElementById('name')?.value.trim();
-        const email = document.getElementById('email')?.value.trim();
-        const datetime = document.getElementById('datetime')?.value;
-        if(!name || !email || !datetime) {
-          alert('Please fill name, email and reservation date/time.');
+        const phone = document.getElementById('phone')?.value.trim();
+        const guests = document.getElementById('guests')?.value;
+        const datetimeRaw = document.getElementById('datetime')?.value;
+        
+        if(!name || !phone || !datetimeRaw) {
+          alert('Please fill in your name, WhatsApp number, and reservation date/time before continuing to WhatsApp.');
           return;
         }
-        alert(`🌿 Thank you ${name}! Your table at Pavitra Veg has been requested. We'll send a confirmation to ${email} within 1 hour. Jai Ho!`);
-        form.reset();
+        
+        // Format the datetime nicely
+        const formattedDateTime = formatDateTime(datetimeRaw);
+        
+        // Format message with proper date/time display
+        let message = `Hello Pavitra Veg! I would like to make a reservation.%0A`;
+        message += `%0A*Name:* ${encodeURIComponent(name)}`;
+        message += `%0A*WhatsApp:* ${encodeURIComponent(phone)}`;
+        message += `%0A*Guests:* ${encodeURIComponent(guests)}`;
+        message += `%0A*Date/Time:* ${encodeURIComponent(formattedDateTime)}`;
+        message += `%0A%0AThank you, looking forward to dining at Pavitra Veg!`;
+        
+        const whatsappURL = `https://wa.me/6352248588?text=${message}`;
+        window.open(whatsappURL, '_blank');
       });
     }
+    
     // Smooth scroll for all hash links
     const links = document.querySelectorAll('a[href^="#"]');
     links.forEach(link => {
@@ -687,7 +772,6 @@
         if(targetElement) {
           e.preventDefault();
           targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          // update active class on nav
           if(this.closest('.nav-links')) {
             document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
             this.classList.add('active');
@@ -695,15 +779,21 @@
         }
       });
     });
-    // Set min datetime to today for better UX
+    
+    // Set min datetime to today
     const dtInput = document.getElementById('datetime');
     if(dtInput) {
       const today = new Date();
       const yyyy = today.getFullYear();
       const mm = String(today.getMonth() + 1).padStart(2,'0');
       const dd = String(today.getDate()).padStart(2,'0');
-      const minDateTime = `${yyyy}-${mm}-${dd}T12:00`;
-      dtInput.min = minDateTime;
+      // Set default time to 7:00 PM if current time is past 7 PM or just set to 7 PM
+      const defaultHour = '19';
+      const defaultMinute = '00';
+      const minDateTime = `${yyyy}-${mm}-${dd}T${defaultHour}:${defaultMinute}`;
+      dtInput.min = `${yyyy}-${mm}-${dd}T00:00`;
+      // Set a default value for better UX (today 7:00 PM)
+      dtInput.value = minDateTime;
     }
   })();
 </script>
